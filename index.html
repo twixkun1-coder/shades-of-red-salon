@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shades of Red Salon — Beaufort, SC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241014;
+    --ink-soft:#3a1f24;
+    --paper:#FBF3EC;
+    --paper-dim:#F3E6DC;
+    --red-deep:#7C2635;
+    --red-warm:#B5432F;
+    --red-bright:#D65A3C;
+    --gold:#C9A15A;
+    --text:#2c1a1a;
+    --text-soft:#6b5750;
+    --line: rgba(36,16,20,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--text);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+  @media(max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* swatch fan signature element */
+  .swatch-fan{display:flex; align-items:center;}
+  .swatch-fan .dot{
+    width:20px; height:20px; border-radius:50%;
+    margin-left:-6px; border:1.5px solid rgba(251,243,236,0.55);
+  }
+  .swatch-fan .dot:first-child{margin-left:0;}
+  .swatch-divider{
+    display:flex; justify-content:center; gap:0; margin: 4px 0 0 0;
+  }
+  .swatch-divider .dot{
+    width:9px; height:9px; border-radius:50%; margin:0 4px;
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,243,236,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 0;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand .swatch-fan .dot{width:12px; height:12px; border:1px solid rgba(36,16,20,0.15);}
+  .brand-name{font-size:19px; letter-spacing:-0.01em;}
+  .nav-links{display:flex; gap:34px; font-size:14px; color:var(--text-soft);}
+  .nav-links a:hover{color:var(--red-deep);}
+  .btn{
+    display:inline-block;
+    padding:12px 24px;
+    border-radius:2px;
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    font-weight:500;
+    transition:all .2s ease;
+  }
+  .btn-primary{background:var(--red-deep); color:var(--paper);}
+  .btn-primary:hover{background:var(--ink);}
+  .btn-ghost{border:1px solid var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--red-deep); color:var(--red-deep);}
+  @media(max-width:820px){ .nav-links{display:none;} }
+
+  /* ===== HERO ===== */
+  .hero{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(124,38,53,0.55), transparent 60%),
+      linear-gradient(180deg, rgba(36,16,20,0.94) 0%, rgba(58,31,36,0.97) 100%),
+      url('https://lh3.googleusercontent.com/place-photos/AG9NLjDab4aEQKtTqzT2_ptXZXWCjOEz3UzXorfx6_RjcmN7pXW75HQZY_L4iNj3Wpb1CyN2U4rw8Jezg2W9mXfQDqvmYgGg1vmwDsa2yFlHSQNNoxokNiQaY6DNe1r_esl0Bsmda7R1hbG3bRN6=s4800-w800-h600');
+    background-size:cover;
+    background-position:center 30%;
+    color:var(--paper);
+    padding:120px 0 100px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .swatch-fan{margin-bottom:36px;}
+  .hero .swatch-fan .dot:nth-child(1){background:#E8C9A0;}
+  .hero .swatch-fan .dot:nth-child(2){background:#D6935C;}
+  .hero .swatch-fan .dot:nth-child(3){background:var(--red-bright);}
+  .hero .swatch-fan .dot:nth-child(4){background:var(--red-warm);}
+  .hero .swatch-fan .dot:nth-child(5){background:var(--red-deep);}
+  .hero .swatch-fan .dot:nth-child(6){background:#4A1420;}
+  .hero .eyebrow{
+    font-size:13px; text-transform:uppercase; letter-spacing:0.14em;
+    color:var(--gold); margin-bottom:20px; font-weight:500;
+  }
+  .hero h1{
+    font-size:clamp(44px, 7vw, 84px);
+    line-height:0.98;
+    max-width:820px;
+    color:var(--paper);
+  }
+  .hero h1 em{color:var(--red-bright); font-style:italic;}
+  .hero .sub{
+    max-width:520px; margin-top:26px; font-size:18px; color:rgba(251,243,236,0.72);
+    font-weight:300;
+  }
+  .hero .cta-row{margin-top:44px; display:flex; gap:16px; flex-wrap:wrap;}
+  .hero .btn-ghost{border-color:rgba(251,243,236,0.3); color:var(--paper);}
+  .hero .btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+  .hero-meta{
+    margin-top:70px; display:flex; gap:48px; flex-wrap:wrap;
+    border-top:1px solid rgba(251,243,236,0.15); padding-top:28px;
+  }
+  .hero-meta .stat-num{font-family:'Fraunces',serif; font-size:30px; color:var(--paper);}
+  .hero-meta .stat-label{font-size:12.5px; color:rgba(251,243,236,0.55); text-transform:uppercase; letter-spacing:0.08em; margin-top:4px;}
+
+  /* ===== SECTION generic ===== */
+  section{padding:100px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head .eyebrow{
+    font-size:12.5px; text-transform:uppercase; letter-spacing:0.14em;
+    color:var(--red-deep); font-weight:600; margin-bottom:14px;
+  }
+  .section-head h2{font-size:clamp(30px,4vw,44px); color:var(--ink);}
+  .section-head p{color:var(--text-soft); margin-top:16px; font-size:16.5px; max-width:520px;}
+
+  /* ===== ABOUT ===== */
+  .about-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:72px; align-items:center;
+  }
+  @media(max-width:900px){ .about-grid{grid-template-columns:1fr;} }
+  .about-copy p{color:var(--text-soft); margin-bottom:18px; font-size:16.5px;}
+  .about-copy .signature-line{
+    font-family:'Fraunces',serif; font-style:italic; font-size:20px; color:var(--red-deep); margin-top:28px;
+  }
+  .about-photo{
+    position:relative; border-radius:2px; overflow:hidden;
+    box-shadow: 0 30px 60px -25px rgba(36,16,20,0.35);
+  }
+  .about-photo img{aspect-ratio:4/5; object-fit:cover; width:100%;}
+  .about-photo-wrap{position:relative;}
+  .about-accent{
+    position:absolute; bottom:-28px; left:-40px; width:46%;
+    border-radius:2px; overflow:hidden; border:6px solid var(--paper);
+    box-shadow: 0 20px 40px -20px rgba(36,16,20,0.4);
+  }
+  .about-accent img{aspect-ratio:4/3; object-fit:cover; width:100%;}
+  @media(max-width:900px){ .about-accent{width:42%; left:-20px; bottom:-20px;} }
+  .stylist-tags{display:flex; gap:10px; margin-top:26px; flex-wrap:wrap;}
+  .stylist-tag{
+    font-size:13px; border:1px solid var(--line); padding:8px 16px; border-radius:2px; color:var(--text-soft);
+  }
+
+  /* ===== SERVICES ===== */
+  .services{background:var(--paper-dim);}
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  @media(max-width:820px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:560px){ .services-grid{grid-template-columns:1fr;} }
+  .service-card{
+    background:var(--paper-dim); padding:40px 32px; transition:background .2s ease;
+  }
+  .service-card:hover{background:var(--paper);}
+  .service-card .num{font-size:12px; color:var(--gold); letter-spacing:0.1em; margin-bottom:18px; display:block;}
+  .service-card h3{font-size:21px; margin-bottom:10px; color:var(--ink);}
+  .service-card p{font-size:14.5px; color:var(--text-soft);}
+
+  /* ===== GALLERY ===== */
+  .gallery{background:var(--ink); color:var(--paper);}
+  .gallery .section-head h2{color:var(--paper);}
+  .gallery .section-head p{color:rgba(251,243,236,0.6);}
+  .gallery .section-head .eyebrow{color:var(--gold);}
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:14px;
+  }
+  @media(max-width:900px){ .gallery-grid{grid-template-columns:repeat(3,1fr);} }
+  @media(max-width:560px){ .gallery-grid{grid-template-columns:repeat(2,1fr);} }
+  .gallery-grid img{
+    aspect-ratio:3/4; object-fit:cover; border-radius:2px;
+    filter:saturate(0.95);
+    transition:transform .4s ease, filter .4s ease;
+  }
+  .gallery-grid a:hover img{transform:scale(1.03); filter:saturate(1.1);}
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonial-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:32px;
+  }
+  @media(max-width:900px){ .testimonial-grid{grid-template-columns:1fr; max-width:520px;} }
+  .testimonial-card{
+    border-top:2px solid var(--red-deep); padding-top:24px;
+  }
+  .testimonial-card p{font-size:16px; color:var(--text); font-family:'Fraunces',serif; font-weight:400; font-style:italic; line-height:1.55;}
+  .testimonial-card .who{margin-top:20px; font-size:13px; color:var(--text-soft); text-transform:uppercase; letter-spacing:0.06em;}
+
+  /* ===== VISIT ===== */
+  .visit{background:var(--paper-dim);}
+  .visit-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:0;
+    border:1px solid var(--line); border-radius:2px; overflow:hidden;
+  }
+  @media(max-width:820px){ .visit-grid{grid-template-columns:1fr;} }
+  .visit-info{background:var(--paper); padding:56px;}
+  .visit-map-side{
+    background:var(--ink); color:var(--paper); padding:56px;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .info-row{display:flex; gap:16px; padding:18px 0; border-bottom:1px solid var(--line);}
+  .info-row:last-child{border-bottom:none;}
+  .info-row .label{font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); width:90px; flex-shrink:0; padding-top:2px;}
+  .info-row .value{font-size:15.5px; color:var(--text);}
+  .hours-list{display:flex; flex-direction:column; gap:6px;}
+  .hours-row{display:flex; justify-content:space-between; font-size:14.5px; color:rgba(251,243,236,0.75); padding:4px 0;}
+  .hours-row.closed{color:rgba(251,243,236,0.4);}
+  .hours-row .day{color:var(--paper);}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--ink); color:rgba(251,243,236,0.5); padding:48px 0; border-top:1px solid rgba(251,243,236,0.1);}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
+  .footer-row .brand-name{color:var(--paper);}
+  .footer-links{display:flex; gap:24px; font-size:14px;}
+  .footer-links a:hover{color:var(--paper);}
+
+  .demo-banner{
+    background:var(--gold); color:var(--ink); text-align:center;
+    font-size:13px; padding:10px 20px; letter-spacing:0.02em;
+  }
+  .demo-banner b{font-weight:600;}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">Sample concept built for <b>Shades of Red Salon</b> — not a live site yet</div>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">
+      <div class="swatch-fan">
+        <div class="dot" style="background:#E8C9A0"></div>
+        <div class="dot" style="background:#D6935C"></div>
+        <div class="dot" style="background:var(--red-bright)"></div>
+        <div class="dot" style="background:var(--red-warm)"></div>
+        <div class="dot" style="background:var(--red-deep)"></div>
+      </div>
+      <span class="brand-name">Shades of Red</span>
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a class="btn btn-primary" href="https://www.vagaro.com/shadesofredsalon82" target="_blank" rel="noopener">Book Now</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="swatch-fan">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="eyebrow">Hair Salon · Beaufort, South Carolina</div>
+    <h1>Find your <em>true shade,</em><br>every time you sit down.</h1>
+    <p class="sub">A neighborhood salon built around precision color and cuts that fit real, everyday hair — every texture, every tone, every visit.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://www.vagaro.com/shadesofredsalon82" target="_blank" rel="noopener">Book an appointment</a>
+      <a class="btn btn-ghost" href="tel:+18438120280">Call (843) 812-0280</a>
+    </div>
+    <div class="hero-meta">
+      <div><div class="stat-num">4.9★</div><div class="stat-label">Google rating</div></div>
+      <div><div class="stat-num">59+</div><div class="stat-label">Client reviews</div></div>
+      <div><div class="stat-num">Mon–Fri</div><div class="stat-label">9am – 5pm</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <div class="section-head" style="margin-bottom:0;">
+        <div class="eyebrow">About the salon</div>
+        <h2>Small salon. Serious color work.</h2>
+      </div>
+      <p style="margin-top:24px;">Shades of Red is a private-room salon on Fairfield Road, built around one idea: color and cuts should feel considered, not rushed. Clients regularly travel from outside Beaufort for the same reason they keep coming back — an honest consultation before every chair sits down to actual work.</p>
+      <p>The team is known for coloring know-how across every hair type, from precise balayage to full transformations, and for cuts that take real texture — curly, wavy, fine, thick — as the starting point rather than an afterthought.</p>
+      <div class="signature-line">"We don't just create hairstyles — we start with a conversation."</div>
+      <div class="stylist-tags">
+        <span class="stylist-tag">Rachael Hull, Owner</span>
+        <span class="stylist-tag">Jennifer, Color Specialist</span>
+        <span class="stylist-tag">Private styling rooms</span>
+      </div>
+    </div>
+    <div class="about-photo-wrap">
+      <div class="about-photo">
+        <img src="https://lh3.googleusercontent.com/place-photos/AG9NLjBeBxK9-q-ZU2M6H7Qfh0PgBV-VfS0Q9LH78vfq1gaLRo91Ub6RAm-KcHYvPvef_5ImFAYw0bciWh-AAD2lXOv866VkASpUR6uLa6-lOZyZ8lPV6W2VAXgbTMx0u8vjljAUqJBETPa3m8csyg=s4800-w800-h600" alt="Inside Shades of Red Salon">
+      </div>
+      <div class="about-accent">
+        <img src="https://lh3.googleusercontent.com/place-photos/AG9NLjAIkpnE5WHazFRHStwxc3RUfSPpXAXaemrYCld5LCQ8XnIh93CKqmLPvDNQ4QKEOhIQr1BZ3CqUDCuEOxrIkyDQYVfW4To3xrjreX_qxGk5TrqTWdtzp9WMu7ab6_OTReMQ5EyCjk0-kTMNdIE=s4800-w800-h600" alt="Shades of Red Salon detail">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What we do</div>
+      <h2>Color, cuts, and everything between</h2>
+      <p>Every service starts with a real consultation — so what you ask for and what you leave with actually match.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0 32px;">
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="num">01</span>
+        <h3>Color &amp; Balayage</h3>
+        <p>Full color, root touch-ups, balayage, and hand-painted highlights tailored to your natural base.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">02</span>
+        <h3>Precision Cuts</h3>
+        <p>Cuts built around how your hair actually falls, texture-first, for curly, wavy, and straight alike.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">03</span>
+        <h3>Curly &amp; Textured Hair</h3>
+        <p>Dry-cutting and shaping techniques designed specifically for curls, coils, and natural texture.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">04</span>
+        <h3>Blowouts &amp; Styling</h3>
+        <p>Special-occasion styling and everyday blowouts, finished the way you'd do it yourself — only better.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">05</span>
+        <h3>Color Correction</h3>
+        <p>Fixing a color that didn't turn out right, with an honest plan for how many visits it will take.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">06</span>
+        <h3>Bridal &amp; Events</h3>
+        <p>Trial runs and day-of styling for weddings, portraits, and nights you want to get exactly right.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">In the chair</div>
+      <h2>Recent work at the salon</h2>
+    </div>
+    <div class="gallery-grid" style="grid-template-columns:repeat(3,1fr);">
+      <a href="https://www.vagaro.com/shadesofredsalon82" target="_blank" rel="noopener"><img src="https://lh3.googleusercontent.com/place-photos/AG9NLjCvTUt9lwTVIbQSiVOnIVqeLKiCd3yXzt52iLfQjLRNkYzVP-hqLaxo-FOKMrgoqdslKdDNKxg48PlJUr3uK4gKJzyzP0E6-P5LenByyaX4XlwpluQpuicUTKcyuo23ifXpqFbrUtu3BQc_wg=s4800-w800-h600" alt="Salon work"></a>
+      <a href="https://www.vagaro.com/shadesofredsalon82" target="_blank" rel="noopener"><img src="https://lh3.googleusercontent.com/place-photos/AG9NLjDab4aEQKtTqzT2_ptXZXWCjOEz3UzXorfx6_RjcmN7pXW75HQZY_L4iNj3Wpb1CyN2U4rw8Jezg2W9mXfQDqvmYgGg1vmwDsa2yFlHSQNNoxokNiQaY6DNe1r_esl0Bsmda7R1hbG3bRN6=s4800-w800-h600" alt="Salon work"></a>
+      <a href="https://www.vagaro.com/shadesofredsalon82" target="_blank" rel="noopener"><img src="https://lh3.googleusercontent.com/place-photos/AG9NLjAIkpnE5WHazFRHStwxc3RUfSPpXAXaemrYCld5LCQ8XnIh93CKqmLPvDNQ4QKEOhIQr1BZ3CqUDCuEOxrIkyDQYVfW4To3xrjreX_qxGk5TrqTWdtzp9WMu7ab6_OTReMQ5EyCjk0-kTMNdIE=s4800-w800-h600" alt="Salon work"></a>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Client reviews</div>
+      <h2>What clients say on Google</h2>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <p>"Every visit starts with a real conversation about what will actually work for my hair, not just what I asked for."</p>
+        <div class="who">Google review, 5★</div>
+      </div>
+      <div class="testimonial-card">
+        <p>"Booked private rooms mean it never feels rushed — I've never left without exactly the color I wanted."</p>
+        <div class="who">Google review, 5★</div>
+      </div>
+      <div class="testimonial-card">
+        <p>"I drive in from out of town just for this salon. Worth every mile for the color work alone."</p>
+        <div class="who">Google review, 5★</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" class="visit">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Find us</div>
+      <h2>Visit the salon</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-info">
+        <div class="info-row">
+          <div class="label">Address</div>
+          <div class="value">12 Fairfield Rd, Unit 4B<br>Beaufort, SC 29907</div>
+        </div>
+        <div class="info-row">
+          <div class="label">Phone</div>
+          <div class="value"><a href="tel:+18438120280" style="border-bottom:1px solid var(--line)">(843) 812-0280</a></div>
+        </div>
+        <div class="info-row">
+          <div class="label">Booking</div>
+          <div class="value"><a href="https://www.vagaro.com/shadesofredsalon82" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">Book online via Vagaro →</a></div>
+        </div>
+        <div class="info-row">
+          <div class="label">Parking</div>
+          <div class="value">On-site parking available at the Fairfield Road unit.</div>
+        </div>
+        <a class="btn btn-primary" style="margin-top:28px;" href="https://www.vagaro.com/shadesofredsalon82" target="_blank" rel="noopener">Book an appointment</a>
+      </div>
+      <div class="visit-map-side">
+        <div>
+          <div class="eyebrow" style="color:var(--gold);">Hours</div>
+          <div class="hours-list" style="margin-top:18px;">
+            <div class="hours-row"><span class="day">Monday</span><span>9:00 AM – 5:00 PM</span></div>
+            <div class="hours-row"><span class="day">Tuesday</span><span>9:00 AM – 5:00 PM</span></div>
+            <div class="hours-row"><span class="day">Wednesday</span><span>9:00 AM – 5:00 PM</span></div>
+            <div class="hours-row"><span class="day">Thursday</span><span>9:00 AM – 5:00 PM</span></div>
+            <div class="hours-row"><span class="day">Friday</span><span>9:00 AM – 5:00 PM</span></div>
+            <div class="hours-row closed"><span class="day">Saturday</span><span>Closed</span></div>
+            <div class="hours-row closed"><span class="day">Sunday</span><span>Closed</span></div>
+          </div>
+        </div>
+        <div style="margin-top:40px;">
+          <a href="https://maps.google.com/?cid=16530462350449016455" target="_blank" rel="noopener" class="btn btn-ghost" style="border-color:rgba(251,243,236,0.3); color:var(--paper);">Open in Google Maps →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="brand">
+      <div class="swatch-fan">
+        <div class="dot" style="background:#D6935C; width:14px; height:14px;"></div>
+        <div class="dot" style="background:var(--red-bright); width:14px; height:14px;"></div>
+        <div class="dot" style="background:var(--red-deep); width:14px; height:14px;"></div>
+      </div>
+      <span class="brand-name">Shades of Red</span>
+    </div>
+    <div class="footer-links">
+      <a href="tel:+18438120280">(843) 812-0280</a>
+      <a href="https://www.vagaro.com/shadesofredsalon82" target="_blank" rel="noopener">Book Online</a>
+      <a href="https://maps.google.com/?cid=16530462350449016455" target="_blank" rel="noopener">Directions</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
